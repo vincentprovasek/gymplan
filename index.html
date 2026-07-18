@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The Month">
+<meta name="theme-color" content="#0E1113">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<title>The Month — 3-Day Gym Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1113; --surface:#171B1E; --surface2:#1C2125; --line:#2A3035;
+    --txt:#EDEFF1; --muted:#8A9198; --faint:#5E666D;
+    --load:#FFC24B; --fail:#FF4D6D; --rec:#3DD6C4; --anchor:#7FA8FF;
+    --load-dim:rgba(255,194,75,.16); --fail-dim:rgba(255,77,109,.14);
+    --rec-dim:rgba(61,214,196,.14); --anchor-dim:rgba(127,168,255,.13);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:"Inter",system-ui,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:64px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(14,17,19,.93);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+  .hd-top{padding:14px 16px 8px;max-width:720px;margin:0 auto}
+  .kicker{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--load)}
+  h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:34px;line-height:.95;
+    margin:2px 0 3px;text-transform:uppercase}
+  .sub{font-size:12.5px;color:var(--muted)}
+  .legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:9px;font-size:11px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+  .weeks{display:flex;gap:6px;padding:10px 16px 8px;max-width:720px;margin:0 auto;overflow-x:auto}
+  .wk{flex:1;min-width:70px;min-height:46px;border:1px solid var(--line);background:var(--surface);
+    color:var(--muted);border-radius:9px;font-family:"Barlow Condensed",sans-serif;font-weight:700;
+    font-size:15px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:4px}
+  .wk small{font-family:"Inter";font-weight:500;font-size:9px;letter-spacing:.02em;
+    text-transform:none;color:var(--faint);margin-top:3px}
+  .wk[aria-selected="true"]{border-color:var(--load);color:var(--bg);background:var(--load)}
+  .wk[aria-selected="true"] small{color:rgba(14,17,19,.72)}
+
+  .days{display:flex;gap:6px;padding:2px 16px 12px;max-width:720px;margin:0 auto;overflow-x:auto}
+  .day-tab{min-height:44px;min-width:54px;padding:0 5px;border:1px solid var(--line);background:transparent;
+    color:var(--muted);border-radius:9px;cursor:pointer;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;line-height:1;flex:0 0 auto}
+  .day-tab b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:16px}
+  .day-tab small{font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+  .day-tab[aria-selected="true"]{border-color:var(--txt);background:var(--surface2);color:var(--txt)}
+  .day-tab[aria-selected="true"] small{color:var(--muted)}
+
+  .banner{margin:16px 0 4px;border:1px solid var(--line);border-left:3px solid var(--load);
+    background:var(--surface);border-radius:10px;padding:12px 14px}
+  .banner .b-tag{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--load);margin-bottom:3px}
+  .banner .b-txt{font-size:13.5px}
+  .banner .b-rest{font-family:"Space Mono",monospace;font-size:11.5px;color:var(--muted);margin-top:6px}
+
+  .panel{display:none;animation:fade .25s ease}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .day-head{margin:18px 0 12px}
+  .day-head .num{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--faint)}
+  .day-head h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:27px;
+    text-transform:uppercase;margin:2px 0 4px}
+  .day-head .job{font-size:13px;color:var(--muted);max-width:54ch}
+  .day-head .dur{font-family:"Space Mono",monospace;font-size:11px;color:var(--rec);margin-top:5px}
+
+  .ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px}
+  .ex.anchor{border-color:rgba(127,168,255,.5);background:linear-gradient(180deg,var(--anchor-dim),var(--surface) 62%)}
+  .ex.fin{border-color:rgba(255,77,109,.45);background:linear-gradient(180deg,var(--fail-dim),var(--surface) 60%)}
+  .ex.rec{border-color:rgba(61,214,196,.35)}
+  .ex-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .ex-name{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px}
+  .ex.anchor .ex-name{color:#fff;font-size:21px}
+  .tag{font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--faint);white-space:nowrap;padding-top:3px}
+  .tag.anch{color:var(--anchor)} .tag.burn{color:var(--fail)}
+  .rx{font-family:"Space Mono",monospace;font-weight:700;font-size:18px;margin:7px 0 2px}
+  .rx .x{color:var(--muted);font-weight:400;margin:0 5px}
+  .rx .set{color:var(--load)}
+  .ex.anchor .rx .set{color:var(--anchor)}
+  .ex.fin .rx .set{color:var(--fail)}
+  .ex.rec .rx .set{color:var(--rec)}
+  .load{font-family:"Space Mono",monospace;font-size:12px;color:var(--load);background:var(--load-dim);
+    border-radius:6px;padding:4px 9px;display:inline-block;margin:5px 0 4px}
+  .ex.anchor .load{color:var(--anchor);background:var(--anchor-dim)}
+  .eff{display:flex;align-items:center;gap:9px;margin:9px 0 8px}
+  .track{flex:1;height:6px;border-radius:4px;background:var(--surface2);overflow:hidden}
+  .fill{height:100%;width:0;border-radius:4px;background:var(--load);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+  .ex.anchor .fill{background:var(--anchor)}
+  .ex.fin .fill{background:var(--fail)}
+  .ex.rec .fill{background:var(--rec)}
+  .eff-l{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);white-space:nowrap;min-width:58px;text-align:right}
+  .cue{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .cue b{color:var(--txt);font-weight:600}
+
+  .ss{border:1px dashed var(--line);border-radius:12px;padding:10px 10px 2px;margin-bottom:11px;background:rgba(28,33,37,.4)}
+  .ss-lab{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--rec);margin:0 4px 8px;display:block}
+  .ss .ex{margin-bottom:8px}
+  .ss .ex:last-of-type{margin-bottom:10px}
+
+  .subhead{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);margin:20px 0 9px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .note{font-size:12.5px;color:var(--muted);margin:10px 2px 4px;line-height:1.5}
+  .note b{color:var(--txt)}
+  .flag{border:1px solid rgba(255,194,75,.35);background:var(--load-dim);border-radius:10px;
+    padding:11px 13px;font-size:12.5px;color:var(--txt);margin-bottom:12px;line-height:1.5}
+  .flag b{color:var(--load)}
+
+  .rot{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+  .chip{font-size:11.5px;color:var(--muted);border:1px solid var(--line);background:var(--surface2);
+    border-radius:20px;padding:5px 11px}
+  .chip b{color:var(--txt)}
+
+  .menu{display:grid;grid-template-columns:1fr;gap:9px;margin-top:6px}
+  .mcard{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+  .mcard h4{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px;margin:0 0 5px;text-transform:uppercase}
+  .mcard.tri h4{color:var(--load)} .mcard.bi h4{color:#B99BFF}
+  .mcard.del h4{color:var(--rec)} .mcard.ch h4{color:var(--fail)}
+  .mcard p{margin:0;font-size:12.5px;color:var(--muted)}
+
+  .cuecard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 15px;margin-bottom:10px}
+  .cuecard .row{padding:12px 0;border-bottom:1px solid var(--line)}
+  .cuecard .row:last-child{border-bottom:none}
+  .cuecard .ct{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:17px;margin-bottom:3px}
+  .cuecard .cd{font-size:13px;color:var(--muted)}
+  .cuecard .cd b{color:var(--txt)}
+
+  .logrow{display:grid;grid-template-columns:1fr 68px 60px 46px;gap:7px;align-items:center;margin-bottom:7px}
+  .logrow input,.logrow select{background:var(--surface2);border:1px solid var(--line);color:var(--txt);
+    border-radius:8px;padding:10px 9px;font-family:"Space Mono",monospace;font-size:13px;width:100%;min-height:44px}
+  .logrow input::placeholder{color:var(--faint)}
+  .btn{background:var(--load);color:var(--bg);border:none;border-radius:8px;font-family:"Barlow Condensed",sans-serif;
+    font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.04em;padding:11px 14px;
+    cursor:pointer;min-height:44px}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:12px;padding:9px 12px;min-height:40px}
+  .entries{margin-top:14px}
+  .entry{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);
+    border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin-bottom:6px;font-size:13px}
+  .entry .e-l{font-family:"Space Mono",monospace;color:var(--muted);font-size:11px}
+  .entry .e-v{font-family:"Space Mono",monospace;font-weight:700;color:var(--load)}
+  .entry .e-x{background:none;border:none;color:var(--faint);cursor:pointer;font-size:17px;padding:4px 7px;min-height:34px}
+  .empty{color:var(--faint);font-size:12.5px;padding:14px 2px}
+
+  footer{color:var(--faint);font-size:11px;text-align:center;margin:26px 0 8px;line-height:1.6}
+  @media (min-width:560px){ .menu{grid-template-columns:1fr 1fr} h1{font-size:40px} }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-top">
+    <div class="kicker">3 days · reels × your block plan</div>
+    <h1>The Month</h1>
+    <div class="sub">Push / Pull / Hybrid. Anchor lifts carry the loads, Jaden's reels carry the volume.</div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--anchor)"></i>anchor lift</span>
+      <span><i class="dot" style="background:var(--load)"></i>working load</span>
+      <span><i class="dot" style="background:var(--fail)"></i>to failure</span>
+      <span><i class="dot" style="background:var(--rec)"></i>superset / recovery</span>
+    </div>
+  </div>
+  <div class="weeks" role="tablist" aria-label="Week">
+    <button class="wk" data-wk="1" aria-selected="true">W1<small>Max reps</small></button>
+    <button class="wk" data-wk="2" aria-selected="false">W2<small>Max weight</small></button>
+    <button class="wk" data-wk="3" aria-selected="false">W3<small>Ladder</small></button>
+    <button class="wk" data-wk="4" aria-selected="false">W4<small>Deload</small></button>
+  </div>
+  <div class="days" role="tablist" aria-label="Day">
+    <button class="day-tab" data-day="1" aria-selected="true"><b>D1</b><small>Push</small></button>
+    <button class="day-tab" data-day="2" aria-selected="false"><b>D2</b><small>Pull</small></button>
+    <button class="day-tab" data-day="3" aria-selected="false"><b>D3</b><small>Hybrid</small></button>
+    <button class="day-tab" data-day="7" aria-selected="false"><b>✈</b><small>Travel</small></button>
+    <button class="day-tab" data-day="6" aria-selected="false"><b>★</b><small>Cues</small></button>
+    <button class="day-tab" data-day="8" aria-selected="false"><b>▤</b><small>Log</small></button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner">
+    <div class="b-tag" id="b-tag">Week 1 · Max reps</div>
+    <div class="b-txt" id="b-txt">3 sets to near-failure at moderate load (~65% 1RM). Build the volume base and re-benchmark your anchors.</div>
+    <div class="b-rest" id="b-rest">Rest 60s between sets · 90s after supersets</div>
+  </div>
+
+  <!-- ===================== DAY 1 — PUSH ===================== -->
+  <section class="panel on" data-panel="1">
+    <div class="day-head">
+      <div class="num">DAY 01</div>
+      <h2>Push · Chest / Shoulders / Triceps</h2>
+      <div class="job">Bench anchors the day, then Jaden's chest and delt volume. Everything after the anchor runs as supersets to hold the clock.</div>
+      <div class="dur">≈ 45–50 min</div>
+    </div>
+
+    <div class="ex rec">
+      <div class="ex-top"><span class="ex-name">Warm-up</span><span class="tag">5 min</span></div>
+      <div class="cue">2 min bike or row → band pull-aparts 2×15 → arm circles and shoulder dislocates → empty bar ×12, then one ramp set at ~50%. <b>Don't skip this on bench day.</b></div>
+    </div>
+
+    <div class="ex anchor">
+      <div class="ex-top"><span class="ex-name">Bench press</span><span class="tag anch">Anchor · progressed</span></div>
+      <div class="rx" data-dyn-rx
+        data-w1='<span class="set">3</span><span class="x">×</span>AMRAP'
+        data-w2='<span class="set">4</span><span class="x">×</span>4–6'
+        data-w3='<span class="set">3</span><span class="x">×</span>10 · 8 · 6'
+        data-w4='<span class="set">3</span><span class="x">×</span>8'></div>
+      <div class="load" data-dyn-load
+        data-w1="≈115 lb (65%) · to near-failure"
+        data-w2="≈150 lb (80–85%) · leave 1 in tank"
+        data-w3="115 → 130 → 145 lb"
+        data-w4="≈110 lb · crisp and easy"></div>
+      <div class="eff"><div class="track"><span class="fill" data-e="85"></span></div><span class="eff-l">70–90%</span></div>
+      <div class="cue">Elbows tucked ~45°, back flat, controlled negative. This is the lift the month is judged on — <b>log every session.</b></div>
+    </div>
+
+    <div class="ss">
+      <span class="ss-lab">Superset A — chest + delts</span>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Incline press</span><span class="tag">Carson</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>15 · 12 · 6–8</div>
+        <div class="load">DB 35–40 lb to start</div>
+        <div class="cue"><b>Don't over-flare</b> the elbows; back flat to the bench.</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Front + lateral raise</span><span class="tag">Sean</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>front 15–20→6–8 / lat 12–15→6–8</div>
+        <div class="load">DB 10–15 lb · reps descend as load climbs</div>
+        <div class="cue">Core tight to spare the low back. <b>Slight elbow bend, lead with the elbow</b> — never over-flared.</div>
+      </div>
+    </div>
+
+    <div class="ss">
+      <span class="ss-lab">Superset B — flyes + triceps</span>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Cable fly</span><span class="tag">rotate weekly</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>12–15</div>
+        <div class="rot"><span class="chip">W1 <b>low→high</b></span><span class="chip">W2 <b>standing mid</b></span><span class="chip">W3 <b>high→low kneeling</b></span><span class="chip">W4 <b>your pick</b></span></div>
+        <div class="cue">Arms near-straight, <b>twist pinkies together</b> at the bottom. Lower-chest bias (Connor): step off the stack for a stretch, tight ROM.</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Rope ext → straight-bar pushdown</span><span class="tag">Leo</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>15 · 12 · 8</div>
+        <div class="cue">Elbows pinned to your sides. Run the two back-to-back, minimal rest.</div>
+      </div>
+    </div>
+
+    <div class="ex fin">
+      <div class="ex-top"><span class="ex-name">Finisher — Dips</span><span class="tag burn">Nick · 5 min</span></div>
+      <div class="rx"><span class="set">3</span><span class="x">×</span>to failure</div>
+      <div class="eff"><div class="track"><span class="fill" data-e="100"></span></div><span class="eff-l">60→100%</span></div>
+      <div class="cue">Warm (60–70%) → <b>weighted</b> (80–90%) → bodyweight to failure. <b>Lean forward = chest</b>, upright = triceps. Skip in W4.</div>
+    </div>
+  </section>
+
+  <!-- ===================== DAY 2 — PULL ===================== -->
+  <section class="panel" data-panel="2">
+    <div class="day-head">
+      <div class="num">DAY 02</div>
+      <h2>Pull · Back / Biceps</h2>
+      <div class="job">Pull-ups anchor while you're fresh — not buried at the end. Then width, thickness, arms.</div>
+      <div class="dur">≈ 45–50 min</div>
+    </div>
+
+    <div class="ex rec">
+      <div class="ex-top"><span class="ex-name">Warm-up</span><span class="tag">5 min</span></div>
+      <div class="cue">2 min row → scapular pull-ups 2×8 → dead hang 30s → band pull-aparts 2×15. Get the scaps moving before you load the bar.</div>
+    </div>
+
+    <div class="ex anchor">
+      <div class="ex-top"><span class="ex-name">Pull-up</span><span class="tag anch">Anchor · progressed</span></div>
+      <div class="rx" data-dyn-rx
+        data-w1='<span class="set">3</span><span class="x">×</span>AMRAP'
+        data-w2='<span class="set">4</span><span class="x">×</span>4–6'
+        data-w3='<span class="set">3</span><span class="x">×</span>8 · 6 · 4'
+        data-w4='<span class="set">3</span><span class="x">×</span>60–70% max'></div>
+      <div class="load" data-dyn-load
+        data-w1="Bodyweight · strict, full hang"
+        data-w2="+10–15 lb belt or vest"
+        data-w3="BW → +10 lb → +20 lb"
+        data-w4="Bodyweight · strict only"></div>
+      <div class="eff"><div class="track"><span class="fill" data-e="85"></span></div><span class="eff-l">75–90%</span></div>
+      <div class="cue">Dead hang to chin over bar. If reps stall, band-assisted (Lucas) or slow negatives — <b>don't shorten the ROM.</b></div>
+    </div>
+
+    <div class="ss">
+      <span class="ss-lab">Superset A — width + thickness</span>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Lat pulldown — wide</span><span class="tag">Owen / Howard</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>15 · 12 · 8</div>
+        <div class="load">70–80 lb to start</div>
+        <div class="cue">Upper lats — the V-taper. Grip rotates: <b>W2 close overhand · W3 underhand</b> (adds biceps).</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Kneeling single-arm row</span><span class="tag">Henry / Howard</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>12–15</div>
+        <div class="cue">Pick the version that gives the better stretch and mind-muscle connection.</div>
+      </div>
+    </div>
+
+    <div class="ss">
+      <span class="ss-lab">Superset B — pullover + rear delts</span>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Lat pullover</span><span class="tag">Howard</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>warm · 12 · 8</div>
+        <div class="cue">Straight-arm; feel the lat lengthen at the top.</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Two-level face pull</span><span class="tag">Henry · shoulder health</span></div>
+        <div class="rx"><span class="set">2–3</span><span class="x">×</span>standing 6–8 → kneeling 6–8</div>
+        <div class="cue">Rear delts + external rotation — the counterweight to all the pressing. No cable? <b>Prone rear delt fly</b>, thumbs to the ceiling at the top.</div>
+      </div>
+    </div>
+
+    <div class="ss">
+      <span class="ss-lab">Superset C — arms</span>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Standard curl — strict</span><span class="tag">Andre</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>8–12</div>
+        <div class="load">EZ / barbell 50–60 lb</div>
+        <div class="cue"><b>No body english.</b> Elbow-to-elbow, controlled.</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Isolation curl</span><span class="tag">rotate weekly</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>15 · 12 · 8</div>
+        <div class="rot"><span class="chip">W1 <b>preacher</b></span><span class="chip">W2 <b>Joey grip circuit</b></span><span class="chip">W3 <b>Bayesian cable</b></span><span class="chip">W4 <b>preacher, light</b></span></div>
+        <div class="cue"><b>Joey circuit:</b> close-grip 12–15 (outer) → wide 8–12 (inner) → overhand reverse 6–8 (forearm + brachialis). Intensity options: <b>half-and-half</b> or <b>21s</b>.</div>
+      </div>
+    </div>
+
+    <div class="ex fin">
+      <div class="ex-top"><span class="ex-name">Finisher — peak builders, or the burnout</span><span class="tag burn">Jabbar / Greg</span></div>
+      <div class="rx"><span class="set">2–3</span><span class="x">×</span>15–18</div>
+      <div class="eff"><div class="track"><span class="fill" data-e="95"></span></div><span class="eff-l">to failure</span></div>
+      <div class="cue">Light DBs, slight lean, <b>twist the pinky in hard at the top</b>. <b>W3 only</b> — swap in Greg's burnout: 90° hold → 5/arm curls → 5/arm hammers → both arms to failure, 2–3 rounds.</div>
+    </div>
+  </section>
+
+  <!-- ===================== DAY 3 — HYBRID ===================== -->
+  <section class="panel" data-panel="3">
+    <div class="day-head">
+      <div class="num">DAY 03</div>
+      <h2>Hybrid · Legs light / Retarget / Core</h2>
+      <div class="job">Running already covers your legs, so this is two leg movements for strength maintenance — then a second weekly hit on the muscles you actually want to grow, plus core and carries.</div>
+      <div class="dur">≈ 45–55 min</div>
+    </div>
+
+    <div class="ex rec">
+      <div class="ex-top"><span class="ex-name">Warm-up</span><span class="tag">5 min</span></div>
+      <div class="cue">Bike 2 min → leg swings → bodyweight squats 2×12 → one light ramp set on the compound.</div>
+    </div>
+
+    <div class="ex anchor">
+      <div class="ex-top"><span class="ex-name">Heavy compound</span><span class="tag anch">Charles / Kyle · rotate</span></div>
+      <div class="rx" data-dyn-rx
+        data-w1='<span class="set">3</span><span class="x">×</span>12–15'
+        data-w2='<span class="set">4</span><span class="x">×</span>6–8'
+        data-w3='<span class="set">3</span><span class="x">×</span>10 · 8 · 6'
+        data-w4='<span class="set">2</span><span class="x">×</span>10'></div>
+      <div class="load" data-dyn-load
+        data-w1="Moderate · format the movement"
+        data-w2="Heaviest clean set"
+        data-w3="Climb the load each set"
+        data-w4="Light · knee-health gauge"></div>
+      <div class="eff"><div class="track"><span class="fill" data-e="82"></span></div><span class="eff-l">75–90%</span></div>
+      <div class="rot"><span class="chip">W1 <b>hack squat</b></span><span class="chip">W2 <b>trap bar RDL</b></span><span class="chip">W3 <b>Bulgarian split squat</b></span><span class="chip">W4 <b>hack, light</b></span></div>
+      <div class="cue"><b>Kyle's hack format:</b> high-volume format set → working sets → one lighter set gauged by knee health. On BSS, grab support for balance.</div>
+    </div>
+
+    <div class="ss">
+      <span class="ss-lab">Superset A — quads + hams</span>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Leg extension + hamstring curl</span><span class="tag">Charles / Kyle</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>15 · 12 · 8</div>
+        <div class="cue">Minimal rest between the pair. <b>W3 finisher:</b> 10-set drop set — start 10 notches down, 10–11 reps, bump the pin up one, repeat ten times. Quads will be cooked.</div>
+      </div>
+    </div>
+
+    <div class="ss">
+      <span class="ss-lab">Superset B — retarget · your second weekly hit</span>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Delt or chest weak point</span><span class="tag">rotate</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>12–20</div>
+        <div class="cue">Pick from the menu below. Higher reps, shorter rest — pump work, <b>not</b> a second max-effort day.</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Arm weak point</span><span class="tag">rotate</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>12–20</div>
+        <div class="cue">Biceps and triceps get their second exposure here — the main reason this beats a pure leg day for your goals.</div>
+      </div>
+    </div>
+
+    <div class="menu">
+      <div class="mcard tri"><h4>Triceps</h4><p>Kickbacks · rope extensions · straight-bar pushdowns · overhead extensions · dips</p></div>
+      <div class="mcard bi"><h4>Biceps</h4><p>Standard · hammer · Zottman · Bayesian cable · preacher · 21s</p></div>
+      <div class="mcard del"><h4>Delts — single cable</h4><p>Front raise 3×12–15 · side raise 2–3×6–12 · overhead rope pull (rear) 15·12·8</p></div>
+      <div class="mcard ch"><h4>Chest — DB / bodyweight</h4><p>Incline → standard → decline push-up ladder, ~70–80% each (Jasper)</p></div>
+    </div>
+
+    <div class="subhead">Core — rotate weekly</div>
+    <div class="ex">
+      <div class="ex-top"><span class="ex-name">A · Progression block</span><span class="tag">Eric · W1, W3</span></div>
+      <div class="rx"><span class="set">3 tiers</span></div>
+      <div class="cue">Overhead plate raises on decline <b>3×12–15</b> → hanging leg raises <b>3×8–12</b> → dragon flags on slight incline <b>2–3×8–12</b>, <b>≥3s eccentric</b>.</div>
+    </div>
+    <div class="ex">
+      <div class="ex-top"><span class="ex-name">B · Circuit</span><span class="tag">Thomas · W2, W4</span></div>
+      <div class="rx"><span class="set">1–2 rounds</span></div>
+      <div class="cue">Leg raises 60s → flutter kicks 20–30s → scissors 30–60s → Russian twists 30–60s → med-ball V-reach 15–20/side → overhead raises 45–60s.</div>
+    </div>
+    <div class="ex">
+      <div class="ex-top"><span class="ex-name">C · Quick</span><span class="tag">Jonathan · time-crunch</span></div>
+      <div class="rx"><span class="set">~4 min</span></div>
+      <div class="cue">Leg raises 60s → scissors 60s → Russian twist 30s → overhead raises 30–60s. In and out.</div>
+    </div>
+
+    <div class="ex fin">
+      <div class="ex-top"><span class="ex-name">Kettlebell finisher</span><span class="tag burn">3–5 min</span></div>
+      <div class="rx"><span class="set">3</span><span class="x">×</span>40–50 yd · or 3×15 swings</div>
+      <div class="cue">Rotate <b>farmer's carry · suitcase carry · bottoms-up press · Turkish get-up</b>. Grip, core, and traps for almost no time cost — grip carries straight over to your pull-ups. <b>Swings (Brett)</b> are the alternative when the compound was quad-dominant: best bang-for-buck on the posterior chain, and they cover what running doesn't.</div>
+    </div>
+  </section>
+
+  <!-- ===================== TRAVEL ===================== -->
+  <section class="panel" data-panel="7">
+    <div class="day-head">
+      <div class="num">FALLBACK</div>
+      <h2>Travel · Minimal equipment</h2>
+      <div class="job">Post-call, away, or stuck with a hotel rack. A full session from one kettlebell, a pair of dumbbells, or just the floor.</div>
+      <div class="dur">≈ 25–35 min</div>
+    </div>
+
+    <div class="subhead">One kettlebell, three supersets — Brett Lundeen</div>
+    <div class="note">Same bell throughout, no changing weights. Full body in ~25 min — <b>the best version of a post-call session.</b> Run each pair back-to-back, 3 rounds each.</div>
+
+    <div class="ss">
+      <span class="ss-lab">Superset 1 — power + posterior</span>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Kettlebell swing</span><span class="tag">power first</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>12–15</div>
+        <div class="cue">Hinge, don't squat. Power comes first in the session while you're fresh — posterior chain, and the highest return per minute in the whole workout.</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Cossack stance row</span><span class="tag">underrated</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>8–12 / side</div>
+        <div class="cue"><b>Open the legs wide</b> for a real adductor and groin stretch, then row. Back work and hip mobility in one movement.</div>
+      </div>
+    </div>
+
+    <div class="ss">
+      <span class="ss-lab">Superset 2 — quads + shoulders</span>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Toe squat</span><span class="tag">balance</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>10–15</div>
+        <div class="cue">Up on the toes — quads plus feet, ankles, and calves. Balance is the point; go slow.</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Shoulder press — kneeling or standing</span><span class="tag">core tax</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>8–12 / side</div>
+        <div class="cue">Half-kneeling or standing, never seated. <b>The core stabilizing is a feature, not a bug</b> — it's what a machine takes away from you.</div>
+      </div>
+    </div>
+
+    <div class="ss">
+      <span class="ss-lab">Superset 3 — arms</span>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Push-up — elbows tucked</span><span class="tag">triceps</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>to near-failure</div>
+        <div class="cue">Bell down, <b>elbows tucked tight to the ribs</b> — that's what makes it triceps rather than chest.</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-name">Kettlebell curl — by the horns</span><span class="tag">biceps</span></div>
+        <div class="rx"><span class="set">3</span><span class="x">×</span>10–15</div>
+        <div class="cue">Grab the horns. <b>Elbows locked at your sides</b> — no swinging them forward.</div>
+      </div>
+    </div>
+
+    <div class="subhead">Dumbbell menu — Alvin</div>
+    <div class="menu">
+      <div class="mcard del"><h4>Standing</h4><p>Lateral · front · L raises · standard curls · 21s · high-volume curl finishers</p></div>
+      <div class="mcard tri"><h4>Seated</h4><p>Shoulder press · incline press · bent-over reverse flye</p></div>
+      <div class="mcard ch"><h4>DBs on the floor</h4><p>Push-ups: standard · close-grip · incline · decline</p></div>
+      <div class="mcard bi"><h4>Build a session</h4><p>1 press + 1 raise + 1 curl + 1 push-up variation, 3–4 sets each</p></div>
+    </div>
+    <div class="subhead">Bodyweight / hotel — Chandler</div>
+    <div class="ex">
+      <div class="ex-top"><span class="ex-name">Goblet squat — 3 stances</span><span class="tag">Chandler</span></div>
+      <div class="rx"><span class="set">3–4</span><span class="x">×</span>12–20</div>
+      <div class="cue"><b>Plate forward</b> = quads · <b>step behind the plate</b> = glutes · <b>wide stance</b> = inner thigh.</div>
+    </div>
+    <div class="ex fin">
+      <div class="ex-top"><span class="ex-name">Superset — push-ups + pull-ups</span><span class="tag burn">Chandler</span></div>
+      <div class="rx"><span class="set">5</span><span class="x">×</span>high volume</div>
+      <div class="cue">Last 3 sets to failure on <b>both</b>. Your whole upper body when there's nothing but a bar and the floor.</div>
+    </div>
+    <div class="ex rec">
+      <div class="ex-top"><span class="ex-name">Abs — quick circuit</span><span class="tag">Jonathan</span></div>
+      <div class="rx"><span class="set">~4 min</span></div>
+      <div class="cue">Leg raises 60s → scissors 60s → Russian twist 30s → overhead raises 30–60s.</div>
+    </div>
+  </section>
+
+  <!-- ===================== CUES ===================== -->
+  <section class="panel" data-panel="6">
+    <div class="day-head">
+      <div class="num">REFERENCE</div>
+      <h2>Cues & rules</h2>
+      <div class="job">The things Jaden repeats, plus the rules that keep a 3-day block alive through a resident's month.</div>
+    </div>
+
+    <div class="flag"><b>Calibrate in week 1.</b> The loads on the anchor cards carry over from your earlier plan, built off ~10 reps @ 135 lb → estimated 1RM ≈ 180. That benchmark is months old. Week 1 is max-reps by design — use it to re-test, then scale every anchor number off what you actually hit.</div>
+
+    <div class="subhead">Autoregulation — the post-call rule</div>
+    <div class="cuecard">
+      <div class="row"><div class="ct">Slept under 5 hours?</div><div class="cd">Anchor lift + one superset, skip the finisher. <b>A short session you actually do beats a perfect one you skip.</b></div></div>
+      <div class="row"><div class="ct">Missed a day?</div><div class="cd">Don't stack two sessions. Push the week back — the block is 4 weeks of <b>work</b>, not 4 calendar weeks.</div></div>
+      <div class="row"><div class="ct">Only two days this week?</div><div class="cd">Run Push and Pull. Hybrid drops first — your running covers the legs anyway.</div></div>
+      <div class="row"><div class="ct">Anchor stalls two weeks running?</div><div class="cd">That's usually recovery, not programming. Hold the load instead of pushing through it.</div></div>
+      <div class="row"><div class="ct">Spacing</div><div class="cd">Leave at least one day between sessions. Mon / Wed / Sat fits most call schedules; any spacing works as long as Push and Pull aren't back-to-back.</div></div>
+    </div>
+
+    <div class="subhead">Technique</div>
+    <div class="cuecard">
+      <div class="row"><div class="ct">Peak-builder curl</div><div class="cd">Light DBs, slight lean on something solid, <b>twist the pinky inward at the top</b>. Carries over to your regular curls.</div></div>
+      <div class="row"><div class="ct">Dips — chest vs triceps</div><div class="cd"><b>Lean forward</b> = chest. <b>Upright</b> = triceps.</div></div>
+      <div class="row"><div class="ct">Push-ups — chest vs triceps</div><div class="cd">Same logic one level down: <b>elbows tucked to the ribs</b> = triceps, elbows flared wider = chest.</div></div>
+      <div class="row"><div class="ct">Half-and-half curls</div><div class="cd">10–11 reps <b>bottom half</b>, no rest, 10–11 <b>top half</b>. Keep it light.</div></div>
+      <div class="row"><div class="ct">Dragon flag</div><div class="cd">Lower for <b>at least 3 seconds</b> — the eccentric is the whole point.</div></div>
+      <div class="row"><div class="ct">Cable fly squeeze</div><div class="cd">Elbows tucked, arms near-straight, <b>pinkies twist together</b> at the bottom.</div></div>
+      <div class="row"><div class="ct">Curls, always</div><div class="cd">Controlled ROM, elbow to elbow. Don't throw your body into it.</div></div>
+      <div class="row"><div class="ct">"% to failure"</div><div class="cd">Jaden's effort language — the bar under each lift is target proximity to failure. 100% = grind to a dead stop.</div></div>
+    </div>
+
+    <div class="subhead">The four weeks</div>
+    <div class="cuecard">
+      <div class="row"><div class="ct" style="color:var(--load)">W1 · Max reps</div><div class="cd">3 sets near-failure at ~65%. Rest 60s. Re-benchmark bench and pull-ups here.</div></div>
+      <div class="row"><div class="ct" style="color:var(--load)">W2 · Max weight</div><div class="cd">4 × 4–6 at ~80–85%. Rest 90s. Heaviest clean sets of the block.</div></div>
+      <div class="row"><div class="ct" style="color:var(--load)">W3 · Ladder</div><div class="cd">10/8/6 climbing load. Rest 75s. Deploy the burnout and the 10-set drop set.</div></div>
+      <div class="row"><div class="ct" style="color:var(--load)">W4 · Deload</div><div class="cd">~30% fewer sets, moderate loads, no finishers. Bank the recovery — then re-run with new numbers.</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== LOG ===================== -->
+  <section class="panel" data-panel="8">
+    <div class="day-head">
+      <div class="num">TRACKER</div>
+      <h2>Anchor log</h2>
+      <div class="job">Bench and pull-ups only. Two lifts, logged consistently, tell you whether the block worked — everything else is noise.</div>
+    </div>
+    <div class="logrow">
+      <select id="l-lift" aria-label="Lift">
+        <option value="Bench">Bench</option>
+        <option value="Pull-up">Pull-up</option>
+        <option value="Compound">Compound</option>
+      </select>
+      <input id="l-wt" type="text" inputmode="decimal" placeholder="lb" aria-label="Weight">
+      <input id="l-rep" type="text" inputmode="numeric" placeholder="reps" aria-label="Reps">
+      <button class="btn" id="l-add" aria-label="Add entry">+</button>
+    </div>
+    <div class="note">Log your top working set. For bodyweight pull-ups, leave weight blank or enter added load.</div>
+    <div class="entries" id="entries"><div class="empty">No sets logged yet. Add your first one above.</div></div>
+    <div style="margin-top:14px"><button class="btn ghost" id="l-clear">Clear all entries</button></div>
+    <div class="note" id="l-warn" style="display:none;color:var(--fail)">Saving is unavailable here, so entries will only last for this session.</div>
+  </section>
+
+  <footer>
+    30 Jaden Levin reels + Brett Lundeen KB supersets × your 12-week block plan · 3 days/week<br>
+    General hypertrophy and strength programming — recalibrate loads to your own benchmark before loading the bar.
+  </footer>
+</main>
+
+<script>
+(function(){
+  var weekTxt = {
+    1:["Week 1 · Max reps","3 sets to near-failure at moderate load (~65% 1RM). Build the volume base and re-benchmark your anchors.","Rest 60s between sets · 90s after supersets"],
+    2:["Week 2 · Max weight","4 sets of 4–6 at the heaviest load you can move with clean form (~80–85% 1RM). Leave one rep in the tank.","Rest 90s between sets · 2 min after heavy anchors"],
+    3:["Week 3 · Ladder","3 sets at 10 / 8 / 6, climbing load each set. Peak week — the burnout and the 10-set drop set come out now.","Rest 75s between sets · 90s after supersets"],
+    4:["Week 4 · Deload","Cut ~30% of sets, moderate load, no finishers. Non-negotiable — this is what lets the next block start higher.","Rest as needed · leave the gym feeling fresh"]
+  };
+  var bTag=document.getElementById('b-tag'), bTxt=document.getElementById('b-txt'), bRest=document.getElementById('b-rest');
+  var curWeek='1';
+
+  function applyWeek(w){
+    curWeek=w;
+    document.querySelectorAll('.wk').forEach(function(b){b.setAttribute('aria-selected', String(b.dataset.wk===w));});
+    bTag.textContent=weekTxt[w][0]; bTxt.textContent=weekTxt[w][1]; bRest.textContent=weekTxt[w][2];
+    document.querySelectorAll('[data-dyn-rx]').forEach(function(el){
+      var v=el.getAttribute('data-w'+w); if(v){ el.innerHTML=v; }
+    });
+    document.querySelectorAll('[data-dyn-load]').forEach(function(el){
+      var v=el.getAttribute('data-w'+w); if(v){ el.textContent=v; }
+    });
+  }
+  function fillBars(scope){
+    (scope||document).querySelectorAll('.fill').forEach(function(f){
+      f.style.width='0';
+      requestAnimationFrame(function(){ f.style.width=(f.dataset.e||60)+'%'; });
+    });
+  }
+  function selDay(d){
+    document.querySelectorAll('.day-tab').forEach(function(b){b.setAttribute('aria-selected', String(b.dataset.day===d));});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on', p.dataset.panel===d);});
+    fillBars(document.querySelector('.panel[data-panel="'+d+'"]'));
+    window.scrollTo({top:0});
+  }
+  document.querySelectorAll('.wk').forEach(function(b){b.addEventListener('click',function(){applyWeek(b.dataset.wk);});});
+  document.querySelectorAll('.day-tab').forEach(function(b){b.addEventListener('click',function(){selDay(b.dataset.day);});});
+
+  /* ---------- anchor log ---------- */
+  var KEY='anchorlog:v1', log=[], canSave=true;
+  var entriesEl=document.getElementById('entries'), warnEl=document.getElementById('l-warn');
+
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function render(){
+    if(!log.length){ entriesEl.innerHTML='<div class="empty">No sets logged yet. Add your first one above.</div>'; return; }
+    entriesEl.innerHTML='';
+    log.slice().reverse().forEach(function(e){
+      var d=document.createElement('div'); d.className='entry';
+      var wt=e.wt ? esc(e.wt)+' lb &times; ' : '';
+      d.innerHTML='<span><span class="e-l">'+esc(e.date)+' &middot; W'+esc(e.wk)+'</span><br>'+esc(e.lift)+'</span>'+
+                  '<span><span class="e-v">'+wt+esc(e.rep)+' reps</span> '+
+                  '<button class="e-x" data-id="'+esc(e.id)+'" aria-label="Delete entry">&times;</button></span>';
+      entriesEl.appendChild(d);
+    });
+    entriesEl.querySelectorAll('.e-x').forEach(function(b){
+      b.addEventListener('click',function(){
+        log=log.filter(function(x){ return String(x.id)!==b.dataset.id; });
+        save(); render();
+      });
+    });
+  }
+  async function save(){
+    if(!canSave) return;
+    try{ await window.storage.set(KEY, JSON.stringify(log)); }
+    catch(err){ canSave=false; warnEl.style.display='block'; }
+  }
+  async function load(){
+    try{
+      var r=await window.storage.get(KEY);
+      if(r && r.value){ log=JSON.parse(r.value); }
+    }catch(err){ /* no saved entry yet, or storage unavailable */ }
+    render();
+  }
+  document.getElementById('l-add').addEventListener('click',function(){
+    var rep=document.getElementById('l-rep').value.trim();
+    if(!rep) return;
+    log.push({ id:Date.now(), lift:document.getElementById('l-lift').value,
+      wt:document.getElementById('l-wt').value.trim(), rep:rep, wk:curWeek,
+      date:new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'}) });
+    document.getElementById('l-wt').value=''; document.getElementById('l-rep').value='';
+    save(); render();
+  });
+  document.getElementById('l-clear').addEventListener('click',function(){
+    if(!log.length) return;
+    log=[]; save(); render();
+  });
+
+  applyWeek('1');
+  fillBars(document.querySelector('.panel.on'));
+  load();
+})();
+</script>
+</body>
+</html>
