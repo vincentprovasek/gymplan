@@ -621,7 +621,7 @@
   document.querySelectorAll('.day-tab').forEach(function(b){b.addEventListener('click',function(){selDay(b.dataset.day);});});
 
   /* ---------- anchor log ---------- */
-  var KEY='anchorlog:v1', log=[], canSave=true;
+  var KEY='anchorlog:v1', log=[], backend=null;
   var entriesEl=document.getElementById('entries'), warnEl=document.getElementById('l-warn');
 
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){
@@ -645,16 +645,41 @@
       });
     });
   }
+  /* Pick whichever storage this copy is running on:
+     'claude'  → artifact storage, when opened inside Claude
+     'local'   → the browser's own storage, when self-hosted
+     null      → neither; entries last for the session only          */
+  async function detect(){
+    if(window.storage && typeof window.storage.list === 'function'){
+      try{ await window.storage.list('anchorlog'); return 'claude'; }catch(err){}
+    }
+    try{
+      window.localStorage.setItem('__probe__','1');
+      window.localStorage.removeItem('__probe__');
+      return 'local';
+    }catch(err){}
+    return null;
+  }
   async function save(){
-    if(!canSave) return;
-    try{ await window.storage.set(KEY, JSON.stringify(log)); }
-    catch(err){ canSave=false; warnEl.style.display='block'; }
+    if(!backend) return;
+    var data = JSON.stringify(log);
+    try{
+      if(backend==='claude'){ await window.storage.set(KEY, data); }
+      else { window.localStorage.setItem(KEY, data); }
+    }catch(err){ backend=null; warnEl.style.display='block'; }
   }
   async function load(){
+    backend = await detect();
+    if(!backend){ warnEl.style.display='block'; render(); return; }
     try{
-      var r=await window.storage.get(KEY);
-      if(r && r.value){ log=JSON.parse(r.value); }
-    }catch(err){ /* no saved entry yet, or storage unavailable */ }
+      if(backend==='claude'){
+        var r = await window.storage.get(KEY);
+        if(r && r.value){ log=JSON.parse(r.value); }
+      } else {
+        var v = window.localStorage.getItem(KEY);
+        if(v){ log=JSON.parse(v); }
+      }
+    }catch(err){ /* nothing saved yet */ }
     render();
   }
   document.getElementById('l-add').addEventListener('click',function(){
